@@ -1,5 +1,6 @@
-# BharatPrep Open — Public UPSC Study Archive
+# BePrep Open — Public UPSC Study Archive
 
+All credits to Toppers Repo and Nickel sheets.
 A zero-build, open-access static website containing only **unencrypted public study datasets**:
 - **GS Bank & Topper Copies** (`data/gs-data.json`, `data/topperscopy-copies.json`, `data/topperscopy-questions.json`, `data/topperscopy-syllabus.json`)
 - **Essay Topper Sheet & PYQs** (`data/essay-sheet-data.json`)
