@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Essay Topper Sheet & PYQs — BharatPrep Open</title>
+  <meta name="description" content="Open-access UPSC CSE study archive: GS Bank, Topper Answer Copies, Essay Sheet, Optional Subjects, Sociology Topper Index, and Prelims PYQ practice with local progress tracking and optional sheet sync.">
+  <meta property="og:title" content="BharatPrep Open — Public UPSC Archive">
+  <meta property="og:description" content="Search GS questions, compare topper copies, browse Essay, Optionals, Sociology, and practice Prelims PYQs. No login required.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-default-section="essay">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#gs" id="brand-link">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">BharatPrep Open</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Archive sections" id="primary-nav">
+        <a class="nav-btn" href="./toppers.html" style="text-decoration:none">Toppers</a>
+        <button type="button" class="nav-btn is-active" data-section="gs">GS Bank</button>
+        <button type="button" class="nav-btn" data-section="essay">Essay</button>
+        <button type="button" class="nav-btn" data-section="optionals">Optionals</button>
+        <button type="button" class="nav-btn" data-section="sociology">Sociology</button>
+        <button type="button" class="nav-btn" data-section="prelims">Prelims PYQ</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline" id="btn-open-sync" title="Sync progress to your own Google Sheet or export JSON backup">
+          <span class="sync-dot" id="sync-dot" aria-hidden="true"></span>
+          <span class="btn-label-desktop" id="sync-btn-label">Save &amp; Sync</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="btn-theme" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Archive sections (scrollable)" id="mobile-nav">
+      <a class="nav-btn" href="./toppers.html" style="text-decoration:none">Toppers</a>
+      <button type="button" class="nav-btn is-active" data-section="gs">GS Bank</button>
+      <button type="button" class="nav-btn" data-section="essay">Essay</button>
+      <button type="button" class="nav-btn" data-section="optionals">Optionals</button>
+      <button type="button" class="nav-btn" data-section="sociology">Sociology</button>
+      <button type="button" class="nav-btn" data-section="prelims">Prelims PYQ</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <!-- Hero Strip (compact, adapts cleanly at 200% zoom) -->
+    <section class="intro-bar" id="intro-bar">
+      <div class="intro-copy">
+        <h1 class="page-title" id="section-title">GS Bank &amp; Topper Copies</h1>
+        <p class="page-subtitle" id="section-subtitle">
+          Open-access index of UPSC GS questions, extracted topper copies, and booklet links. Mark items Done or For Review to save progress in your browser or connect your own Google Sheet.
+        </p>
+      </div>
+      <div class="progress-summary" aria-label="Your saved progress">
+        <div class="stat-cell">
+          <span class="stat-num" id="stat-done">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-cell">
+          <span class="stat-num stat-review" id="stat-review">0</span>
+          <span class="stat-label">For Review</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sub-mode tabs (for GS & Toppers / Essay) -->
+    <div class="subtabs-row" id="subtabs-row" hidden></div>
+
+    <!-- Filter Controls -->
+    <section class="filter-bar" id="filter-bar" aria-label="Search and filter">
+      <div class="filter-field filter-search">
+        <label class="sr-only" for="filter-q">Search</label>
+        <input id="filter-q" type="search" placeholder="Search questions, topics, toppers, or booklets…">
+      </div>
+      <div class="filter-field" id="wrap-filter-a">
+        <label class="sr-only" for="filter-a">Primary filter</label>
+        <select id="filter-a"></select>
+      </div>
+      <div class="filter-field" id="wrap-filter-b">
+        <label class="sr-only" for="filter-b">Secondary filter</label>
+        <select id="filter-b"></select>
+      </div>
+      <div class="filter-field" id="wrap-filter-status">
+        <label class="sr-only" for="filter-status">Progress status</label>
+        <select id="filter-status">
+          <option value="">All Statuses</option>
+          <option value="done">Completed</option>
+          <option value="review">For Review</option>
+          <option value="pending">Not Started</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-outline" id="btn-clear-filters">Reset</button>
+    </section>
+
+    <div class="results-meta" id="results-meta" aria-live="polite"></div>
+
+    <!-- Primary Content Area -->
+    <section id="content-area" class="content-area"></section>
+
+    <!-- Pagination -->
+    <div class="pagination-bar" id="pagination-bar" hidden>
+      <button type="button" class="btn btn-outline" id="btn-load-more">Load more</button>
+    </div>
+
+    <!-- Prelims PYQ Embedded View -->
+    <section id="prelims-panel" class="prelims-panel" hidden>
+      <div class="prelims-toolbar">
+        <p class="prelims-note">
+          Prelims MCQ Practice saves your attempts locally in this browser.
+        </p>
+        <a class="btn btn-outline" href="./prelims/index.html" target="_blank" rel="noopener noreferrer">
+          Open Full Tab
+        </a>
+      </div>
+      <iframe
+        id="prelims-frame"
+        class="prelims-frame"
+        title="Prelims PYQ MCQ Practice"
+      ></iframe>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>BharatPrep Open — public study index with zero login and zero private or encrypted files. Progress stays in your browser unless you connect your own sync URL.</p>
+      <p class="footer-note">Legacy VisionIAS S3 links (`cdn.visionias.in`) may return access denied from the origin server; use the search fallback button on those entries.</p>
+    </div>
+  </footer>
+
+  <!-- Document Preview Modal -->
+  <div class="modal-backdrop" id="preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 class="modal-title" id="preview-title">PDF Preview</h2>
+          <p class="modal-subtitle" id="preview-subtitle"></p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-status" id="preview-btn-done">Mark Done</button>
+          <button type="button" class="btn btn-status" id="preview-btn-review">For Review</button>
+          <a class="btn btn-outline" id="preview-open-ext" href="#" target="_blank" rel="noopener noreferrer">Open Tab</a>
+          <button type="button" class="btn btn-icon" id="preview-close" aria-label="Close preview">✕</button>
+        </div>
+      </div>
+      <div class="preview-body">
+        <iframe id="preview-iframe" title="Document preview" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+        <div id="preview-fallback" class="preview-fallback" hidden>
+          <p id="preview-fallback-msg"></p>
+          <div class="fallback-actions">
+            <a class="btn btn-primary" id="preview-fallback-open" href="#" target="_blank" rel="noopener noreferrer">Open Original Link</a>
+            <a class="btn btn-outline" id="preview-fallback-search" href="#" target="_blank" rel="noopener noreferrer">Find Archived Copy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save, Sync & Backup Modal -->
+  <div class="modal-backdrop" id="sync-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sync-title">
+    <div class="modal-card modal-narrow">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 class="modal-title" id="sync-title">Progress Save &amp; Sync</h2>
+          <p class="modal-subtitle">Your progress is always saved automatically in this browser. Optionally connect your own Google Apps Script Web App URL to sync across devices.</p>
+        </div>
+        <button type="button" class="btn btn-icon" id="sync-close" aria-label="Close sync panel">✕</button>
+      </div>
+      <div class="sync-body">
+        <div class="sync-group">
+          <h3 class="group-heading">Option 1 — Instant JSON Backup (No Setup)</h3>
+          <p class="group-copy">Export your completed &amp; review marks (including GS, Toppers, Essay, Optionals, Sociology, and Prelims) as a file, or import an existing backup.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline" id="btn-export-json">Export Progress JSON</button>
+            <label class="btn btn-outline file-label">
+              Import JSON
+              <input type="file" id="input-import-json" accept="application/json,.json" hidden>
+            </label>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="sync-group">
+          <h3 class="group-heading">Option 2 — Connect Your Own Google Apps Script URL</h3>
+          <p class="group-copy">Stored only inside this browser's local storage. Nothing is sent anywhere except the URL you enter below.</p>
+          <label class="field-label" for="sync-url">Apps Script Web App URL</label>
+          <input class="text-input" id="sync-url" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+
+          <label class="field-label" for="sync-token">Optional Sync Token / Passcode</label>
+          <input class="text-input" id="sync-token" type="password" placeholder="Leave blank if your script has none" autocomplete="off">
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-sync-save-push">Connect &amp; Push</button>
+            <button type="button" class="btn btn-outline" id="btn-sync-pull">Pull from Sheet</button>
+            <button type="button" class="btn btn-outline" id="btn-sync-disconnect">Disconnect</button>
+          </div>
+        </div>
+
+        <p class="sync-feedback" id="sync-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

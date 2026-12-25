@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Topper Copies &amp; Questions — BharatPrep Open</title>
+  <meta name="description" content="Search 117,288 extracted UPSC topper questions across 1,951 toppers and 11,157 booklets. Compare multiple toppers on the same question, filter by official GS I–IV and Essay syllabus topics, and save progress locally or with Google Sheets sync.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #f5f3ee;
+      --bg-surface: #fdfcfa;
+      --bg-subtle: #ebe7de;
+      --text-primary: #181b21;
+      --text-secondary: #4a5160;
+      --text-muted: #6c7381;
+      --border-hairline: #dfd9cc;
+      --border-strong: #c7bfae;
+      --accent: #1c3f87;
+      --accent-hover: #15316b;
+      --accent-soft: #e6ecf8;
+      --accent-fg: #ffffff;
+      --done: #157347;
+      --done-soft: #e7f4ed;
+      --done-border: #a7d5bc;
+      --review: #b45309;
+      --review-soft: #fbf2e4;
+      --review-border: #e5c48c;
+      --shadow-pop: 0 12px 32px rgba(24, 27, 33, 0.14);
+      --radius: 8px;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    html[data-theme="dark"] {
+      --bg-canvas: #0e1116;
+      --bg-surface: #151922;
+      --bg-subtle: #1e2430;
+      --text-primary: #edf0f5;
+      --text-secondary: #c0c7d4;
+      --text-muted: #8b95a7;
+      --border-hairline: #28303d;
+      --border-strong: #394456;
+      --accent: #6ea2ff;
+      --accent-hover: #8cb6ff;
+      --accent-soft: #1a2842;
+      --accent-fg: #0b1220;
+      --done: #56d38b;
+      --done-soft: #12291d;
+      --done-border: #28573d;
+      --review: #f5b342;
+      --review-soft: #2e2412;
+      --review-border: #5e4720;
+      --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden;
+      background: var(--bg-canvas); color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 16px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline);
+    }
+    .header-inner {
+      max-width: 1360px; margin: 0 auto;
+      padding: 0.65rem clamp(0.75rem, 2.5vw, 1.5rem);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      text-decoration: none; color: var(--text-primary); white-space: nowrap; flex-shrink: 0;
+    }
+    .brand-mark { width: 0.65rem; height: 0.65rem; border-radius: 3px; background: var(--accent); }
+    .brand-name { font-family: var(--font-display); font-size: clamp(1.05rem, 1.8vw, 1.25rem); font-weight: 600; letter-spacing: -0.02em; }
+    .primary-nav {
+      display: flex; align-items: center; gap: 0.2rem; padding: 0.2rem;
+      background: var(--bg-subtle); border: 1px solid var(--border-hairline); border-radius: var(--radius);
+    }
+    .mobile-nav {
+      display: none; align-items: center; gap: 0.25rem;
+      padding: 0.45rem clamp(0.75rem, 2.5vw, 1.5rem);
+      border-top: 1px solid var(--border-hairline); overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .nav-link {
+      text-decoration: none; color: var(--text-secondary);
+      font: 500 0.84rem/1.2 var(--font-sans);
+      padding: 0.42rem 0.7rem; border-radius: 6px; white-space: nowrap; flex-shrink: 0;
+    }
+    .nav-link:hover { color: var(--text-primary); background: rgba(128,128,128,0.08); }
+    .nav-link.is-active { background: var(--bg-surface); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .mobile-nav .nav-link.is-active { background: var(--accent-soft); box-shadow: none; }
+    .header-actions { display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
+    .sync-dot { width: 0.45rem; height: 0.45rem; border-radius: 999px; background: var(--text-muted); display: inline-block; }
+    .sync-dot.is-connected { background: var(--done); }
+    .btn {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      min-height: 2.05rem; padding: 0.38rem 0.75rem; border-radius: 6px;
+      border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--text-primary);
+      font: 500 0.82rem/1.2 var(--font-sans); text-decoration: none; cursor: pointer; white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+    .btn:focus-visible, .nav-link:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-icon { width: 2.05rem; padding: 0; font-size: 0.95rem; }
+    .btn-status { font-size: 0.76rem; padding: 0.28rem 0.6rem; min-height: 1.85rem; }
+    .btn-status.is-done { background: var(--done-soft); border-color: var(--done-border); color: var(--done); font-weight: 600; }
+    .btn-status.is-review { background: var(--review-soft); border-color: var(--review-border); color: var(--review); font-weight: 600; }
+
+    .shell { max-width: 1360px; margin: 0 auto; padding: clamp(1rem, 2.5vw, 1.65rem) clamp(0.75rem, 2.5vw, 1.5rem) 3rem; }
+    .intro-bar {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-hairline);
+    }
+    .intro-copy { min-width: 0; flex: 1 1 20rem; }
+    .page-title { margin: 0; font-family: var(--font-display); font-size: clamp(1.35rem, 2.8vw, 2rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+    .page-subtitle { margin: 0.35rem 0 0; max-width: 70ch; color: var(--text-secondary); font-size: 0.9rem; }
+    .stats-strip {
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1.1rem;
+      padding: 0.55rem 0.9rem; background: var(--bg-surface);
+      border: 1px solid var(--border-hairline); border-radius: var(--radius);
+    }
+    .stat-cell { display: flex; flex-direction: column; align-items: flex-end; }
+    .stat-num { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .stat-num.is-done { color: var(--done); }
+    .stat-num.is-review { color: var(--review); }
+    .stat-label { font-size: 0.7rem; color: var(--text-muted); }
+
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .mode-tab {
+      appearance: none; border: 1px solid var(--border-hairline); background: var(--bg-surface);
+      color: var(--text-secondary); padding: 0.45rem 0.85rem; border-radius: 6px;
+      font: 500 0.84rem/1.2 var(--font-sans); cursor: pointer; font-variant-numeric: tabular-nums;
+    }
+    .mode-tab.is-active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr)) auto;
+      gap: 0.55rem; margin-top: 0.85rem; padding: 0.75rem;
+      background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius);
+    }
+    .filter-field { min-width: 0; }
+    .filter-bar input, .filter-bar select, .text-input {
+      width: 100%; min-width: 0; min-height: 2.2rem; padding: 0.42rem 0.65rem;
+      background: var(--bg-canvas); color: var(--text-primary);
+      border: 1px solid var(--border-hairline); border-radius: 6px;
+      font: 400 0.84rem/1.3 var(--font-sans);
+    }
+    .results-meta { margin: 0.8rem 0 0.55rem; font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .content-area { display: flex; flex-direction: column; gap: 0.65rem; min-width: 0; }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius); padding: clamp(0.8rem, 1.8vw, 1.05rem);
+      display: flex; flex-direction: column; gap: 0.55rem; min-width: 0;
+    }
+    .card.is-done { border-color: var(--done-border); }
+    .card.is-review { border-color: var(--review-border); }
+    .card-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.65rem; }
+    .card-main { min-width: 0; flex: 1 1 18rem; }
+    .card-meta { font-size: 0.76rem; color: var(--text-muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .card-title { margin: 0.2rem 0 0; font-size: 0.96rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+    .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .origin-note { margin: 0.15rem 0 0; font-size: 0.74rem; color: var(--review); }
+    .sublist { margin: 0.2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border-hairline); }
+    .sublist-item {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 0.5rem 0.75rem; padding: 0.58rem 0; border-bottom: 1px solid var(--border-hairline); font-size: 0.85rem;
+    }
+    .sublist-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .sublist-text { min-width: 0; flex: 1 1 16rem; overflow-wrap: anywhere; }
+    .sublist-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    details.expander > summary { cursor: pointer; color: var(--accent); font-size: 0.82rem; font-weight: 500; padding: 0.15rem 0; }
+    .state-box {
+      padding: 2rem 1rem; text-align: center; color: var(--text-secondary);
+      background: var(--bg-surface); border: 1px dashed var(--border-strong); border-radius: var(--radius); font-size: 0.9rem;
+    }
+    .state-box .btn-row { justify-content: center; margin-top: 1rem; }
+    .pagination-bar { display: flex; justify-content: center; margin-top: 1.25rem; }
+    .pagination-bar[hidden], .modal-backdrop[hidden], .toast[hidden] { display: none; }
+
+    .site-footer { border-top: 1px solid var(--border-hairline); background: var(--bg-surface); padding: 1.15rem clamp(0.75rem, 2.5vw, 1.5rem); font-size: 0.78rem; color: var(--text-muted); }
+    .footer-inner { max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.25rem; }
+    .footer-inner p { margin: 0; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80; background: rgba(14, 17, 22, 0.58);
+      display: flex; align-items: center; justify-content: center; padding: clamp(0.5rem, 2vw, 1.25rem);
+    }
+    .modal-card {
+      width: 100%; max-height: 94dvh; display: flex; flex-direction: column;
+      background: var(--bg-surface); border: 1px solid var(--border-strong);
+      border-radius: 10px; box-shadow: var(--shadow-pop); overflow: hidden;
+    }
+    .modal-wide { max-width: 1120px; height: 90dvh; }
+    .modal-narrow { max-width: 560px; overflow-y: auto; }
+    .modal-header {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 0.65rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-hairline);
+    }
+    .modal-title-wrap { min-width: 0; flex: 1 1 14rem; }
+    .modal-title { margin: 0; font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
+    .modal-subtitle { margin: 0.15rem 0 0; font-size: 0.78rem; color: var(--text-muted); overflow-wrap: anywhere; }
+    .modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .preview-body { flex: 1; min-height: 260px; background: var(--bg-canvas); }
+    .preview-body iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .preview-fallback {
+      height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1rem; padding: 1.5rem; text-align: center; color: var(--text-secondary);
+    }
+    .preview-fallback[hidden] { display: none; }
+    .sync-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .group-heading { margin: 0; font-size: 0.9rem; font-weight: 600; }
+    .group-copy { margin: 0.25rem 0 0.5rem; font-size: 0.8rem; color: var(--text-secondary); }
+    .field-label { display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); margin: 0.45rem 0 0.2rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.55rem; }
+    .divider { border: 0; border-top: 1px solid var(--border-hairline); margin: 0.2rem 0; }
+    .sync-feedback { margin: 0; font-size: 0.8rem; color: var(--accent); min-height: 1.1rem; }
+    .toast {
+      position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 120;
+      background: var(--text-primary); color: var(--bg-surface);
+      padding: 0.55rem 1rem; border-radius: 6px; font-size: 0.82rem; box-shadow: var(--shadow-pop);
+      max-width: calc(100vw - 2rem);
+    }
+    .pagination-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.65rem; margin-top: 1.25rem; }
+    .page-info { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; padding: 0 0.25rem; }
+    .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+    @media (max-width: 1080px) {
+      .primary-nav { display: none; }
+      .mobile-nav { display: flex; }
+      .filter-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .filter-search { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .btn-label-desktop { display: none; }
+      .filter-bar { grid-template-columns: minmax(0, 1fr); }
+      .stats-strip { width: 100%; justify-content: space-between; }
+      .stat-cell { align-items: flex-start; }
+      .modal-wide { height: 94dvh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">BharatPrep Open</span>
+      </a>
+      <nav class="primary-nav" aria-label="Archive pages">
+        <a class="nav-link is-active" href="./toppers.html">Toppers</a>
+        <a class="nav-link" href="./gs.html">GS Bank</a>
+        <a class="nav-link" href="./essay.html">Essay</a>
+        <a class="nav-link" href="./optionals.html">Optionals</a>
+        <a class="nav-link" href="./sociology.html">Sociology</a>
+        <a class="nav-link" href="./prelims/index.html">Prelims PYQ</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn" id="btn-open-sync">
+          <span class="sync-dot" id="sync-dot" aria-hidden="true"></span>
+          <span class="btn-label-desktop" id="sync-btn-label">Save &amp; Sync</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="btn-theme" aria-label="Toggle color theme" title="Toggle theme">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" aria-label="Archive pages">
+      <a class="nav-link is-active" href="./toppers.html">Toppers</a>
+      <a class="nav-link" href="./gs.html">GS Bank</a>
+      <a class="nav-link" href="./essay.html">Essay</a>
+      <a class="nav-link" href="./optionals.html">Optionals</a>
+      <a class="nav-link" href="./sociology.html">Sociology</a>
+      <a class="nav-link" href="./prelims/index.html">Prelims PYQ</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="intro-bar">
+      <div class="intro-copy">
+        <h1 class="page-title">Topper Answer Copies &amp; Questions</h1>
+        <p class="page-subtitle">
+          Compare multiple toppers answering the same prompt, search all extracted questions across GS I–IV &amp; Essay, filter by official syllabus topics, and save progress in your browser or Google Sheet.
+        </p>
+      </div>
+      <div class="stats-strip" aria-label="Archive and progress counts">
+        <div class="stat-cell"><span class="stat-num" id="stat-qs">—</span><span class="stat-label">Questions</span></div>
+        <div class="stat-cell"><span class="stat-num" id="stat-toppers">—</span><span class="stat-label">Toppers</span></div>
+        <div class="stat-cell"><span class="stat-num" id="stat-copies">—</span><span class="stat-label">Booklets</span></div>
+        <div class="stat-cell"><span class="stat-num is-done" id="stat-done">0</span><span class="stat-label">Completed</span></div>
+        <div class="stat-cell"><span class="stat-num is-review" id="stat-review">0</span><span class="stat-label">For Review</span></div>
+      </div>
+    </section>
+
+    <div class="mode-tabs" role="tablist" aria-label="Browse mode">
+      <button type="button" class="mode-tab is-active" data-mode="compare" role="tab" aria-selected="true">Compare by Question</button>
+      <button type="button" class="mode-tab" data-mode="allq" role="tab" aria-selected="false">All Extracted Questions</button>
+      <button type="button" class="mode-tab" data-mode="topper" role="tab" aria-selected="false">Browse by Topper</button>
+    </div>
+
+    <section class="filter-bar" aria-label="Search and filter topper archive">
+      <div class="filter-field filter-search">
+        <label class="sr-only" for="filter-q">Search</label>
+        <input id="filter-q" type="search" placeholder="Search question text, topic, topper name, AIR, or institute…">
+      </div>
+      <div class="filter-field">
+        <label class="sr-only" for="filter-paper">Paper</label>
+        <select id="filter-paper">
+          <option value="">All Papers</option>
+          <option value="GS1">GS1</option>
+          <option value="GS2">GS2</option>
+          <option value="GS3">GS3</option>
+          <option value="GS4">GS4</option>
+          <option value="Essay">Essay</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label class="sr-only" for="filter-topic">Syllabus topic</label>
+        <select id="filter-topic">
+          <option value="">All Syllabus Topics</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label class="sr-only" for="filter-year">Year / Min Toppers</label>
+        <select id="filter-extra"></select>
+      </div>
+      <div class="filter-field">
+        <label class="sr-only" for="filter-status">Status</label>
+        <select id="filter-status">
+          <option value="">All Statuses</option>
+          <option value="done">Completed</option>
+          <option value="review">For Review</option>
+          <option value="pending">Not Started</option>
+        </select>
+      </div>
+      <button type="button" class="btn" id="btn-reset">Reset</button>
+    </section>
+
+    <div class="results-meta" id="results-meta" aria-live="polite">Loading topper archive…</div>
+    <section id="content-area" class="content-area"></section>
+    <div class="pagination-bar" id="pagination-bar" hidden>
+      <button type="button" class="btn" id="btn-more">Load 40 more</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Standalone Toppers Archive (`toppers.html`) — requires `data/topperscopy-copies.json`, `data/topperscopy-questions.json`, and `data/topperscopy-syllabus.json` (zero encrypted files, zero login).</p>
+      <p>Legacy `cdn.visionias.in` S3 booklets may return HTTP 403 AccessDenied from the origin server; each restricted link includes a search fallback button.</p>
+    </div>
+  </footer>
+
+  <!-- PDF Preview Modal -->
+  <div class="modal-backdrop" id="preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 class="modal-title" id="preview-title">PDF Preview</h2>
+          <p class="modal-subtitle" id="preview-subtitle"></p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-status" id="preview-done">Mark Done</button>
+          <button type="button" class="btn btn-status" id="preview-review">For Review</button>
+          <a class="btn" id="preview-ext" href="#" target="_blank" rel="noopener noreferrer">Open Tab</a>
+          <button type="button" class="btn btn-icon" id="preview-close" aria-label="Close preview">✕</button>
+        </div>
+      </div>
+      <div class="preview-body">
+        <iframe id="preview-iframe" title="Document preview" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+        <div id="preview-fallback" class="preview-fallback" hidden>
+          <p id="preview-fallback-msg"></p>
+          <div class="btn-row">
+            <a class="btn btn-primary" id="preview-fallback-open" href="#" target="_blank" rel="noopener noreferrer">Open Original Link</a>
+            <a class="btn" id="preview-fallback-search" href="#" target="_blank" rel="noopener noreferrer">Find Archived Copy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save & Sync Modal -->
+  <div class="modal-backdrop" id="sync-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sync-title">
+    <div class="modal-card modal-narrow">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 class="modal-title" id="sync-title">Progress Save &amp; Sync</h2>
+          <p class="modal-subtitle">Progress saves automatically in this browser (`upsc-toppers-progress`). Optionally export JSON or connect your deployed `Code.gs` Web App URL.</p>
+        </div>
+        <button type="button" class="btn btn-icon" id="sync-close" aria-label="Close sync modal">✕</button>
+      </div>
+      <div class="sync-body">
+        <div>
+          <h3 class="group-heading">JSON Backup (No Setup)</h3>
+          <p class="group-copy">Export or import all saved progress keys (`upsc-toppers-progress`, `upsc-progress`, `pre-*`, `soc-*`).</p>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-export">Export JSON</button>
+            <label class="btn">Import JSON<input type="file" id="input-import" accept="application/json,.json" hidden></label>
+          </div>
+        </div>
+        <hr class="divider">
+        <div>
+          <h3 class="group-heading">Google Apps Script URL (`Code.gs`)</h3>
+          <label class="field-label" for="sync-url">Web App URL (`/exec`)</label>
+          <input class="text-input" id="sync-url" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+          <label class="field-label" for="sync-token">Optional Sync Token / Passcode</label>
+          <input class="text-input" id="sync-token" type="password" placeholder="Leave blank if none" autocomplete="off">
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-push">Connect &amp; Push</button>
+            <button type="button" class="btn" id="btn-pull">Pull from Sheet</button>
+            <button type="button" class="btn" id="btn-disconnect">Disconnect</button>
+          </div>
+        </div>
+        <p class="sync-feedback" id="sync-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+  (() => {
+    'use strict';
+    const TOPPERS_KEY = 'upsc-toppers-progress';
+    const GS_KEY = 'upsc-progress';
+    const THEME_KEY = 'mainsprep-theme';
+    const SYNC_URL_KEY = 'bp-open-sync-url';
+    const SYNC_TOKEN_KEY = 'bp-open-sync-token';
+    const PAGE_SIZE = 40;
+
+    const state = {
+      mode: 'compare', // 'compare' | 'allq' | 'topper'
+      q: '',
+      paper: '',
+      topicId: '',
+      extra: '',
+      status: '',
+      page: 1,
+      limit: PAGE_SIZE,
+      copies: null,
+      questions: null,
+      syllabus: null,
+      toppersList: [],
+      urlMeta: new Map(),
+      groups: [],
+      allRows: [],
+      syllabusNodes: [],
+      progress: readJson(TOPPERS_KEY, {}),
+      preview: { key: '', title: '', subtitle: '', url: '' },
+    };
+
+    const dom = {
+      statQs: document.getElementById('stat-qs'),
+      statToppers: document.getElementById('stat-toppers'),
+      statCopies: document.getElementById('stat-copies'),
+      statDone: document.getElementById('stat-done'),
+      statReview: document.getElementById('stat-review'),
+      filterQ: document.getElementById('filter-q'),
+      filterPaper: document.getElementById('filter-paper'),
+      filterTopic: document.getElementById('filter-topic'),
+      filterExtra: document.getElementById('filter-extra'),
+      filterStatus: document.getElementById('filter-status'),
+      resultsMeta: document.getElementById('results-meta'),
+      area: document.getElementById('content-area'),
+      pagBar: document.getElementById('pagination-bar'),
+      btnMore: document.getElementById('btn-more'),
+      previewModal: document.getElementById('preview-modal'),
+      previewTitle: document.getElementById('preview-title'),
+      previewSubtitle: document.getElementById('preview-subtitle'),
+      previewDone: document.getElementById('preview-done'),
+      previewReview: document.getElementById('preview-review'),
+      previewExt: document.getElementById('preview-ext'),
+      previewIframe: document.getElementById('preview-iframe'),
+      previewFallback: document.getElementById('preview-fallback'),
+      previewFallbackMsg: document.getElementById('preview-fallback-msg'),
+      previewFallbackOpen: document.getElementById('preview-fallback-open'),
+      previewFallbackSearch: document.getElementById('preview-fallback-search'),
+      syncModal: document.getElementById('sync-modal'),
+      syncUrl: document.getElementById('sync-url'),
+      syncToken: document.getElementById('sync-token'),
+      syncFeedback: document.getElementById('sync-feedback'),
+      syncDot: document.getElementById('sync-dot'),
+      syncLabel: document.getElementById('sync-btn-label'),
+      themeIcon: document.getElementById('theme-icon'),
+      toast: document.getElementById('toast'),
+    };
+
+    function el(tag, attrs, children) {
+      const node = document.createElement(tag);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v === undefined || v === null || v === false) continue;
+          if (k === 'class') node.className = v;
+          else if (k === 'text') node.textContent = String(v);
+          else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+          else if (v === true) node.setAttribute(k, '');
+          else node.setAttribute(k, String(v));
+        }
+      }
+      if (children !== undefined && children !== null) {
+        const list = Array.isArray(children) ? children : [children];
+        for (const c of list) {
+          if (c === null || c === undefined || c === false) continue;
+          node.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+        }
+      }
+      return node;
+    }
+
+    function readJson(k, fb) {
+      try {
+        const raw = localStorage.getItem(k);
+        const p = raw ? JSON.parse(raw) : fb;
+        return p && typeof p === 'object' ? p : fb;
+      } catch { return fb; }
+    }
+    function writeJson(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch { showToast('Browser storage full.'); }
+    }
+    function today() { return new Date().toISOString().slice(0, 10); }
+    function safeUrl(raw) {
+      try { const u = new URL(String(raw || '').trim()); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : ''; }
+      catch { return ''; }
+    }
+    function withPage(raw, p) {
+      const s = safeUrl(raw);
+      if (!s) return '';
+      return p > 0 ? s.split('#')[0] + '#page=' + p : s;
+    }
+    function drivePreview(raw, p) {
+      const s = safeUrl(raw);
+      const m = s.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i) || s.match(/drive\.google\.com\/open\?id=([^&#]+)/i);
+      return m ? `https://drive.google.com/file/d/${encodeURIComponent(m[1])}/preview${p > 0 ? '#page=' + p : ''}` : '';
+    }
+    function isLegacyVision(url) { return /^https?:\/\/cdn\.visionias\.in\/toppersanswerbooklet\//i.test(String(url || '')); }
+    function searchUrl(q) { return 'https://www.google.com/search?q=' + encodeURIComponent(String(q || '').trim() + ' UPSC topper copy pdf'); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      dom.toast.textContent = msg;
+      dom.toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { dom.toast.hidden = true; }, 2800);
+    }
+
+    function getStatus(key) {
+      const v = state.progress[key];
+      return v && (v.s === 'done' || v.s === 'review') ? v.s : '';
+    }
+    function setStatus(key, next) {
+      if (getStatus(key) === next || !next) delete state.progress[key];
+      else state.progress[key] = { s: next, d: today() };
+      writeJson(TOPPERS_KEY, state.progress);
+      updateCounts();
+      if (!dom.previewModal.hidden && state.preview.key === key) syncPreviewButtons();
+    }
+    function updateCounts() {
+      let d = 0, r = 0;
+      for (const v of Object.values(state.progress)) {
+        if (v && v.s === 'done') d++;
+        else if (v && v.s === 'review') r++;
+      }
+      dom.statDone.textContent = d.toLocaleString();
+      dom.statReview.textContent = r.toLocaleString();
+    }
+    function statusBtns(key) {
+      const st = getStatus(key);
+      return [
+        el('button', {
+          type: 'button',
+          class: 'btn btn-status' + (st === 'done' ? ' is-done' : ''),
+          text: st === 'done' ? '✓ Done' : 'Mark Done',
+          onClick: () => { setStatus(key, 'done'); render(); },
+        }),
+        el('button', {
+          type: 'button',
+          class: 'btn btn-status' + (st === 'review' ? ' is-review' : ''),
+          text: st === 'review' ? '★ Review' : 'Review',
+          onClick: () => { setStatus(key, 'review'); render(); },
+        }),
+      ];
+    }
+
+    function syncPreviewButtons() {
+      const st = state.preview.key ? getStatus(state.preview.key) : '';
+      dom.previewDone.className = 'btn btn-status' + (st === 'done' ? ' is-done' : '');
+      dom.previewDone.textContent = st === 'done' ? '✓ Done' : 'Mark Done';
+      dom.previewReview.className = 'btn btn-status' + (st === 'review' ? ' is-review' : '');
+      dom.previewReview.textContent = st === 'review' ? '★ Review' : 'For Review';
+    }
+    function openPreview(opts) {
+      const direct = withPage(opts.url, opts.page || 0);
+      const embed = drivePreview(opts.url, opts.page || 0);
+      state.preview = { key: opts.key, title: opts.title, subtitle: opts.subtitle, url: direct };
+      dom.previewTitle.textContent = opts.title || 'PDF Preview';
+      dom.previewSubtitle.textContent = opts.subtitle || '';
+      dom.previewExt.href = direct || '#';
+      dom.previewExt.hidden = !direct;
+      syncPreviewButtons();
+      if (embed) {
+        dom.previewIframe.src = embed;
+        dom.previewIframe.hidden = false;
+        dom.previewFallback.hidden = true;
+      } else {
+        dom.previewIframe.src = 'about:blank';
+        dom.previewIframe.hidden = true;
+        dom.previewFallback.hidden = false;
+        dom.previewFallbackMsg.textContent = isLegacyVision(opts.url)
+          ? 'This legacy cdn.visionias.in booklet returns HTTP 403 AccessDenied from the origin server. Use the search link below to locate an archived copy.'
+          : 'This publisher PDF cannot be embedded inside a frame. Open it directly in a new browser tab or search for an archived copy.';
+        dom.previewFallbackOpen.href = direct || '#';
+        dom.previewFallbackOpen.hidden = !direct;
+        dom.previewFallbackSearch.href = searchUrl(opts.title || opts.subtitle);
+      }
+      dom.previewModal.hidden = false;
+    }
+    function closePreview() {
+      dom.previewModal.hidden = true;
+      dom.previewIframe.src = 'about:blank';
+      render();
+    }
+
+    const DATA_CACHE_NAME = 'bharatprep-open-data-v1';
+    function baseDirHref() {
+      const href = window.location.href.split('#')[0].split('?')[0];
+      return href.endsWith('/') ? href : href.slice(0, href.lastIndexOf('/') + 1);
+    }
+    function dataCandidates(fileName) {
+      const base = baseDirHref();
+      return [new URL('data/' + fileName, base).href, new URL(fileName, base).href];
+    }
+    function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+    function setLoadStatus(msg) {
+      dom.resultsMeta.textContent = msg;
+      const box = dom.area.querySelector('.state-box-msg');
+      if (box) box.textContent = msg;
+    }
+    async function fetchStreamJson(url, label) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 60000) : null;
+      try {
+        const res = await fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: 'default' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const totalBytes = Number(res.headers.get('content-length')) || 0;
+        if (!res.body || !res.body.getReader || totalBytes < 500000) {
+          const text = await res.text();
+          return { data: JSON.parse(text), responseText: text };
+        }
+        const reader = res.body.getReader();
+        const chunks = [];
+        let received = 0, lastReport = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.byteLength;
+          const now = Date.now();
+          if (now - lastReport > 140) {
+            lastReport = now;
+            setLoadStatus('Downloading ' + label + ': ' + (received / 1048576).toFixed(1) + ' / ' + (totalBytes / 1048576).toFixed(1) + ' MB…');
+          }
+        }
+        const merged = new Uint8Array(received);
+        let offset = 0;
+        for (const c of chunks) { merged.set(c, offset); offset += c.byteLength; }
+        const text = new TextDecoder('utf-8').decode(merged);
+        setLoadStatus('Parsing ' + label + '…');
+        return { data: JSON.parse(text), responseText: text };
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+    async function fetchFirst(fileName) {
+      const urls = dataCandidates(fileName);
+      const cacheApi = typeof caches !== 'undefined' ? caches : null;
+      if (cacheApi) {
+        try {
+          const cache = await cacheApi.open(DATA_CACHE_NAME);
+          for (const u of urls) {
+            const hit = await cache.match(u);
+            if (hit) {
+              setLoadStatus('Opening cached ' + fileName + '…');
+              return await hit.json();
+            }
+          }
+        } catch { /* ignore private browsing */ }
+      }
+      let lastErr = null;
+      for (const u of urls) {
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          try {
+            if (attempt > 1) setLoadStatus('Retrying ' + fileName + ' (' + attempt + '/3)…');
+            else setLoadStatus('Loading ' + fileName + '…');
+            const { data, responseText } = await fetchStreamJson(u, fileName);
+            if (cacheApi) {
+              try {
+                const cache = await cacheApi.open(DATA_CACHE_NAME);
+                await cache.put(u, new Response(responseText, { headers: { 'Content-Type': 'application/json' } }));
+              } catch { /* quota */ }
+            }
+            return data;
+          } catch (err) {
+            lastErr = err;
+            if (err && /HTTP 404/.test(String(err.message))) break;
+            if (attempt < 3) await sleep(attempt === 1 ? 600 : 1400);
+          }
+        }
+      }
+      throw new Error('Could not load ' + fileName + ' (' + (lastErr && lastErr.message || 'network error') + ')');
+    }
+
+    function matchTopicNode(paper, textLower) {
+      if (!state.syllabus || !state.syllabus.papers) return '';
+      const pKey = paper || '';
+      const pObj = state.syllabus.papers[pKey];
+      const nodes = pObj && Array.isArray(pObj.nodes) ? pObj.nodes : [];
+      let bestId = '';
+      let bestScore = 0;
+      for (const n of nodes) {
+        let sc = 0;
+        for (const kw of (n.kw || [])) {
+          if (kw && textLower.includes(kw)) sc += kw.length >= 10 ? 2 : 1;
+        }
+        if (sc > bestScore) { bestScore = sc; bestId = n.id; }
+      }
+      return bestId;
+    }
+
+    function populateSyllabusDropdown() {
+      dom.filterTopic.textContent = '';
+      dom.filterTopic.appendChild(el('option', { value: '', text: 'All Syllabus Topics' }));
+      if (!state.syllabus || !state.syllabus.papers) return;
+      const nodes = [];
+      for (const [pKey, pObj] of Object.entries(state.syllabus.papers)) {
+        if (state.paper && pKey !== state.paper) continue;
+        for (const n of (pObj && pObj.nodes) || []) {
+          nodes.push({ id: n.id, paper: pKey, label: pKey + ' · ' + n.t, kw: n.kw || [] });
+        }
+      }
+      state.syllabusNodes = nodes;
+      for (const n of nodes) {
+        dom.filterTopic.appendChild(el('option', { value: n.id, text: n.label.length > 68 ? n.label.slice(0, 65) + '…' : n.label }));
+      }
+      if (nodes.some((n) => n.id === state.topicId)) dom.filterTopic.value = state.topicId;
+      else { state.topicId = ''; dom.filterTopic.value = ''; }
+    }
+
+    function populateExtraDropdown() {
+      dom.filterExtra.textContent = '';
+      if (state.mode === 'compare') {
+        dom.filterExtra.appendChild(el('option', { value: '', text: 'Any attempt count' }));
+        dom.filterExtra.appendChild(el('option', { value: '2', text: '2+ toppers (Compare)' }));
+        dom.filterExtra.appendChild(el('option', { value: '3', text: '3+ toppers' }));
+        dom.filterExtra.appendChild(el('option', { value: '5', text: '5+ toppers' }));
+        dom.filterExtra.appendChild(el('option', { value: '10', text: '10+ toppers' }));
+      } else {
+        dom.filterExtra.appendChild(el('option', { value: '', text: 'All Years' }));
+        const years = new Set();
+        for (const t of state.toppersList) if (t.year) years.add(String(t.year));
+        for (const y of [...years].sort((a, b) => Number(b) - Number(a))) {
+          dom.filterExtra.appendChild(el('option', { value: y, text: y }));
+        }
+      }
+      dom.filterExtra.value = state.extra;
+    }
+
+    async function buildIndexes() {
+      const copies = state.copies;
+      const qd = state.questions;
+      const urlMeta = new Map();
+      const tList = [];
+      let totalCopies = 0;
+
+      for (const [name, info] of Object.entries((copies && copies.toppers) || {})) {
+        const arr = info.copies || [];
+        totalCopies += arr.length;
+        tList.push({ name, air: info.air || 0, year: info.year || 0, copies: arr });
+        for (const c of arr) {
+          if (c && c[2] && !urlMeta.has(c[2])) {
+            urlMeta.set(c[2], { topper: name, air: info.air || 0, year: info.year || 0, paper: c[0] || '', source: c[1] || '' });
+          }
+        }
+      }
+      tList.sort((a, b) => (b.year - a.year) || ((a.air || 9999) - (b.air || 9999)) || a.name.localeCompare(b.name));
+      state.toppersList = tList;
+      state.urlMeta = urlMeta;
+
+      const urls = (qd && qd.u) || [];
+      const qs = (qd && qd.q) || [];
+      const rows = (qd && qd.r) || [];
+      const gMap = new Map();
+      const allRows = [];
+
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const u = urls[row[0]];
+        const qt = qs[row[2]];
+        if (u && qt) {
+          const page = Number(row[1]) || 0;
+          const meta = urlMeta.get(u) || { topper: 'Unknown', air: 0, year: 0, paper: '', source: '' };
+          const qLower = qt.toLowerCase();
+          allRows.push({ u, page, qt, qLower, ...meta });
+
+          const norm = qLower.replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
+          if (norm) {
+            let g = gMap.get(norm);
+            if (!g) {
+              g = { key: norm, text: qt, textLower: qLower, items: [], papers: new Set() };
+              gMap.set(norm, g);
+            }
+            if (meta.paper) g.papers.add(meta.paper);
+            g.items.push({ url: u, page, ...meta });
+          }
+        }
+        if (i > 0 && i % 15000 === 0) {
+          setLoadStatus('Indexing ' + i.toLocaleString() + ' / ' + rows.length.toLocaleString() + ' topper questions…');
+          await sleep(0);
+        }
+      }
+
+      const groups = [...gMap.values()].map((g) => ({
+        key: g.key,
+        text: g.text,
+        textLower: g.textLower,
+        items: g.items,
+        papers: [...g.papers],
+      }));
+      groups.sort((a, b) => b.items.length - a.items.length);
+
+      state.groups = groups;
+      state.allRows = allRows;
+
+      dom.statQs.textContent = allRows.length.toLocaleString();
+      dom.statToppers.textContent = tList.length.toLocaleString();
+      dom.statCopies.textContent = totalCopies.toLocaleString();
+
+      const tabs = document.querySelectorAll('.mode-tab');
+      tabs[0].textContent = 'Compare by Question (' + groups.length.toLocaleString() + ')';
+      tabs[1].textContent = 'All Extracted Questions (' + allRows.length.toLocaleString() + ')';
+      tabs[2].textContent = 'Browse by Topper (' + tList.length.toLocaleString() + ')';
+
+      populateSyllabusDropdown();
+      populateExtraDropdown();
+    }
+
+    function getSelectedTopicKeywords() {
+      if (!state.topicId) return null;
+      const node = state.syllabusNodes.find((n) => n.id === state.topicId);
+      return node ? (node.kw || []) : null;
+    }
+    function matchesTopicKw(textLower, kws) {
+      if (!kws) return true;
+      for (const kw of kws) if (kw && textLower.includes(kw)) return true;
+      return false;
+    }
+
+    function render() {
+      if (!state.copies || !state.questions) return;
+      const area = dom.area;
+      area.textContent = '';
+      const q = state.q.trim().toLowerCase();
+      const kws = getSelectedTopicKeywords();
+      let total = 0, shown = 0;
+
+      if (state.mode === 'compare') {
+        const minCount = Number(state.extra) || 1;
+        const hits = [];
+        for (const g of state.groups) {
+          if (g.items.length < minCount) continue;
+          if (state.paper && !g.papers.includes(state.paper)) continue;
+          if (kws && !matchesTopicKw(g.textLower, kws)) continue;
+          if (state.status) {
+            const has = g.items.some((it) => {
+              const st = getStatus('copy:' + it.url);
+              if (state.status === 'done') return st === 'done';
+              if (state.status === 'review') return st === 'review';
+              return !st;
+            });
+            if (!has) continue;
+          }
+          if (q && !g.textLower.includes(q) && !g.items.some((x) => x.topper.toLowerCase().includes(q))) continue;
+          hits.push(g);
+        }
+        total = hits.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE)); if (state.page > totalPages) state.page = totalPages; const slice = hits.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+        shown = slice.length;
+        for (const g of slice) {
+          const list = el('ul', { class: 'sublist' }, g.items.map((it) => {
+            const key = 'copy:' + it.url;
+            return el('li', { class: 'sublist-item' }, [
+              el('div', { class: 'sublist-text' }, [
+                el('div', { text: it.topper + (it.air ? ' (AIR ' + it.air + ')' : '') + (it.year ? ' · ' + it.year : '') }),
+                el('div', { class: 'sublist-meta', text: (it.paper || 'GS') + ' · ' + (it.source || 'Archive') + ' · p.' + (it.page || 1) }),
+                isLegacyVision(it.url) ? el('div', { class: 'origin-note', text: 'Legacy S3 link may require search fallback.' }) : null,
+              ]),
+              el('div', { class: 'card-actions' }, [
+                ...statusBtns(key),
+                el('button', {
+                  type: 'button',
+                  class: 'btn',
+                  text: 'Open p.' + (it.page || 1),
+                  onClick: () => openPreview({ key, title: it.topper + ' — ' + (it.paper || 'GS'), subtitle: g.text.slice(0, 140), url: it.url, page: it.page }),
+                }),
+              ]),
+            ]);
+          }));
+          area.appendChild(el('article', { class: 'card' }, [
+            el('div', { class: 'card-meta', text: g.items.length + ' topper ' + (g.items.length === 1 ? 'attempt' : 'attempts') + ' · ' + (g.papers.join(', ') || 'GS') }),
+            el('h3', { class: 'card-title', text: g.text }),
+            el('details', { class: 'expander', open: g.items.length <= 3 }, [
+              el('summary', { text: 'Compare all ' + g.items.length + ' topper ' + (g.items.length === 1 ? 'copy' : 'copies') }),
+              list,
+            ]),
+          ]));
+        }
+      } else if (state.mode === 'allq') {
+        const hits = [];
+        for (let i = 0; i < state.allRows.length; i++) {
+          const r = state.allRows[i];
+          if (state.paper && r.paper !== state.paper) continue;
+          if (state.extra && String(r.year) !== state.extra) continue;
+          if (kws && !matchesTopicKw(r.qLower, kws)) continue;
+          const key = 'copy:' + r.u;
+          const st = getStatus(key);
+          if (state.status === 'done' && st !== 'done') continue;
+          if (state.status === 'review' && st !== 'review') continue;
+          if (state.status === 'pending' && st) continue;
+          if (q && !r.qLower.includes(q) && !(r.topper + ' ' + r.source + ' ' + r.paper).toLowerCase().includes(q)) continue;
+          hits.push(r);
+        }
+        total = hits.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE)); if (state.page > totalPages) state.page = totalPages; const slice = hits.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+        shown = slice.length;
+        for (const r of slice) {
+          const key = 'copy:' + r.u;
+          const st = getStatus(key);
+          area.appendChild(el('article', { class: 'card' + (st ? ' is-' + st : '') }, [
+            el('div', { class: 'card-top' }, [
+              el('div', { class: 'card-main' }, [
+                el('div', { class: 'card-meta', text: [r.paper || 'GS', r.topper, r.air ? 'AIR ' + r.air : '', r.year || '', r.source || '', 'p.' + (r.page || 1)].filter(Boolean).join(' · ') }),
+                el('h3', { class: 'card-title', text: r.qt }),
+                isLegacyVision(r.u) ? el('p', { class: 'origin-note', text: 'Legacy S3 link may require search fallback.' }) : null,
+              ]),
+              el('div', { class: 'card-actions' }, [
+                ...statusBtns(key),
+                el('button', {
+                  type: 'button',
+                  class: 'btn',
+                  text: 'Read p.' + (r.page || 1),
+                  onClick: () => openPreview({ key, title: r.topper + ' — ' + (r.paper || 'GS'), subtitle: r.qt.slice(0, 140), url: r.u, page: r.page }),
+                }),
+              ]),
+            ]),
+          ]));
+        }
+      } else {
+        const hits = [];
+        for (const t of state.toppersList) {
+          if (state.extra && String(t.year) !== state.extra) continue;
+          const fCopies = t.copies.filter((c) => {
+            if (state.paper && c[0] !== state.paper) return false;
+            const st = getStatus('copy:' + c[2]);
+            if (state.status === 'done' && st !== 'done') return false;
+            if (state.status === 'review' && st !== 'review') return false;
+            if (state.status === 'pending' && st) return false;
+            return true;
+          });
+          if (!fCopies.length) continue;
+          if (q && !(t.name + ' AIR ' + t.air + ' ' + t.year).toLowerCase().includes(q) && !fCopies.some((c) => (c[0] + ' ' + c[1]).toLowerCase().includes(q))) continue;
+          hits.push({ ...t, fCopies });
+        }
+        total = hits.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE)); if (state.page > totalPages) state.page = totalPages; const slice = hits.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+        shown = slice.length;
+        for (const t of slice) {
+          area.appendChild(el('article', { class: 'card' }, [
+            el('div', { class: 'card-meta', text: [t.year || '', t.air ? 'AIR ' + t.air : '', t.fCopies.length + ' ' + (t.fCopies.length === 1 ? 'booklet' : 'booklets')].filter(Boolean).join(' · ') }),
+            el('h3', { class: 'card-title', text: t.name }),
+            el('ul', { class: 'sublist' }, t.fCopies.map((c) => {
+              const key = 'copy:' + c[2];
+              return el('li', { class: 'sublist-item' }, [
+                el('div', { class: 'sublist-text' }, [
+                  el('div', { text: (c[0] || 'GS') + ' · ' + (c[1] || 'Source') + (c[3] ? ' · ' + c[3] + ' Qs' : ' · Link only') }),
+                  isLegacyVision(c[2]) ? el('div', { class: 'origin-note', text: 'Legacy S3 link may require search fallback.' }) : null,
+                ]),
+                el('div', { class: 'card-actions' }, [
+                  ...statusBtns(key),
+                  el('button', {
+                    type: 'button',
+                    class: 'btn',
+                    text: 'Open',
+                    onClick: () => openPreview({ key, title: t.name + ' — ' + (c[0] || 'GS'), subtitle: (c[1] || '') + (t.year ? ' · ' + t.year : ''), url: c[2], page: 0 }),
+                  }),
+                ]),
+              ]);
+            })),
+          ]));
+        }
+      }
+
+      if (!shown) area.appendChild(el('div', { class: 'state-box', text: 'No topper entries match your current filters.' }));
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (state.page > totalPages) state.page = totalPages;
+      const startNum = total === 0 ? 0 : (state.page - 1) * PAGE_SIZE + 1;
+      const endNum = total === 0 ? 0 : Math.min(total, startNum + shown - 1);
+      dom.resultsMeta.textContent = total === 0
+        ? 'No matching entries.'
+        : 'Showing ' + startNum.toLocaleString() + '–' + endNum.toLocaleString() + ' of ' + total.toLocaleString() + ' results (Page ' + state.page.toLocaleString() + ' of ' + totalPages.toLocaleString() + ')';
+      dom.pagBar.hidden = total <= PAGE_SIZE;
+      if (!dom.pagBar.hidden) {
+        dom.pagBar.textContent = '';
+        dom.pagBar.appendChild(el('button', { type: 'button', class: 'btn', text: '← Prev', disabled: state.page <= 1, onClick: () => { if (state.page > 1) { state.page--; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); } } }));
+        dom.pagBar.appendChild(el('span', { class: 'page-info', text: 'Page ' + state.page.toLocaleString() + ' of ' + totalPages.toLocaleString() }));
+        dom.pagBar.appendChild(el('button', { type: 'button', class: 'btn', text: 'Next →', disabled: state.page >= totalPages, onClick: () => { if (state.page < totalPages) { state.page++; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); } } }));
+      }
+    }
+
+    function showMissingFilesBox(err) {
+      dom.resultsMeta.textContent = 'Data files could not be loaded';
+      dom.area.textContent = '';
+      const pickerInput = el('input', {
+        type: 'file', multiple: true, accept: 'application/json,.json', hidden: true,
+        onChange: async (e) => {
+          for (const f of e.target.files || []) {
+            try {
+              const parsed = JSON.parse(await f.text());
+              if (/copies/i.test(f.name)) state.copies = parsed;
+              else if (/questions/i.test(f.name)) state.questions = parsed;
+              else if (/syllabus/i.test(f.name)) state.syllabus = parsed;
+            } catch { showToast('Invalid JSON: ' + f.name); }
+          }
+          if (state.copies && state.questions) { await buildIndexes(); render(); showToast('Loaded topper files.'); }
+        },
+      });
+      dom.area.appendChild(el('div', { class: 'state-box' }, [
+        el('div', { text: 'Upload these 3 files into a data/ folder next to toppers.html (from bharatprep-public-site.zip): topperscopy-copies.json, topperscopy-questions.json, and topperscopy-syllabus.json.' }),
+        el('div', { class: 'card-meta', text: String(err && err.message || '') }),
+        el('div', { class: 'btn-row' }, [
+          el('button', { type: 'button', class: 'btn btn-primary', text: 'Retry Loading', onClick: () => initData() }),
+          el('button', { type: 'button', class: 'btn', text: 'Clear Cache & Retry', onClick: async () => { try { if (typeof caches !== 'undefined') await caches.delete(DATA_CACHE_NAME); } catch {} initData(); } }),
+          el('label', { class: 'btn' }, ['Select local JSON files', pickerInput]),
+        ]),
+      ]));
+    }
+
+    async function initData() {
+      dom.area.textContent = '';
+      dom.area.appendChild(el('div', { class: 'state-box' }, [el('div', { class: 'state-box-msg', text: 'Loading topper archive…' })]));
+      try {
+        const copies = await fetchFirst('topperscopy-copies.json');
+        const syllabus = await fetchFirst('topperscopy-syllabus.json').catch(() => null);
+        const questions = await fetchFirst('topperscopy-questions.json');
+        state.copies = copies;
+        state.questions = questions;
+        state.syllabus = syllabus;
+        await buildIndexes();
+        render();
+      } catch (err) {
+        showMissingFilesBox(err);
+      }
+    }
+
+    // Sync helpers
+    function collectExport() {
+      const out = { exportedAt: new Date().toISOString(), [TOPPERS_KEY]: state.progress, [GS_KEY]: readJson(GS_KEY, {}) };
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && (k.startsWith('pre-') || k.startsWith('soc-'))) out[k] = localStorage.getItem(k);
+        }
+      } catch { /* noop */ }
+      return out;
+    }
+    function mergeImport(data) {
+      if (!data || typeof data !== 'object') return;
+      if (data[TOPPERS_KEY] && typeof data[TOPPERS_KEY] === 'object') {
+        state.progress = { ...state.progress, ...data[TOPPERS_KEY] };
+        writeJson(TOPPERS_KEY, state.progress);
+      }
+      if (data[GS_KEY] && typeof data[GS_KEY] === 'object') {
+        writeJson(GS_KEY, { ...readJson(GS_KEY, {}), ...data[GS_KEY] });
+      }
+      for (const [k, v] of Object.entries(data)) {
+        if ((k.startsWith('pre-') || k.startsWith('soc-')) && typeof v === 'string') {
+          try { localStorage.setItem(k, v); } catch { /* noop */ }
+        }
+      }
+      updateCounts();
+      render();
+    }
+    function updateSyncBadge() {
+      const ok = /^https:\/\/script\.google\.com\//i.test(localStorage.getItem(SYNC_URL_KEY) || '');
+      dom.syncDot.classList.toggle('is-connected', ok);
+      dom.syncLabel.textContent = ok ? 'Synced URL' : 'Save & Sync';
+    }
+    function applyTheme(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+      try { localStorage.setItem(THEME_KEY, mode); } catch { /* noop */ }
+      dom.themeIcon.textContent = mode === 'dark' ? '☀' : '☾';
+    }
+
+    // Wire events
+    for (const tab of document.querySelectorAll('.mode-tab')) {
+      tab.addEventListener('click', () => {
+        state.mode = tab.dataset.mode;
+        state.extra = '';
+        state.page = 1;
+        for (const t of document.querySelectorAll('.mode-tab')) {
+          const act = t === tab;
+          t.classList.toggle('is-active', act);
+          t.setAttribute('aria-selected', act ? 'true' : 'false');
+        }
+        populateExtraDropdown();
+        render();
+      });
+    }
+    let stTimer = null;
+    dom.filterQ.addEventListener('input', () => {
+      clearTimeout(stTimer);
+      stTimer = setTimeout(() => { state.q = dom.filterQ.value; state.page = 1; render(); }, 180);
+    });
+    dom.filterPaper.addEventListener('change', () => { state.paper = dom.filterPaper.value; populateSyllabusDropdown(); state.page = 1; render(); });
+    dom.filterTopic.addEventListener('change', () => { state.topicId = dom.filterTopic.value; state.page = 1; render(); });
+    dom.filterExtra.addEventListener('change', () => { state.extra = dom.filterExtra.value; state.page = 1; render(); });
+    dom.filterStatus.addEventListener('change', () => { state.status = dom.filterStatus.value; state.page = 1; render(); });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.q = ''; state.paper = ''; state.topicId = ''; state.extra = ''; state.status = ''; state.page = 1;
+      dom.filterQ.value = ''; dom.filterPaper.value = ''; populateSyllabusDropdown(); dom.filterExtra.value = ''; dom.filterStatus.value = '';
+      render();
+    });
+    if (dom.btnMore) dom.btnMore.addEventListener('click', () => { state.page++; render(); });
+
+    dom.previewDone.addEventListener('click', () => setStatus(state.preview.key, 'done'));
+    dom.previewReview.addEventListener('click', () => setStatus(state.preview.key, 'review'));
+    document.getElementById('preview-close').addEventListener('click', closePreview);
+    dom.previewModal.addEventListener('click', (e) => { if (e.target === dom.previewModal) closePreview(); });
+
+    document.getElementById('btn-open-sync').addEventListener('click', () => {
+      dom.syncUrl.value = localStorage.getItem(SYNC_URL_KEY) || '';
+      dom.syncToken.value = localStorage.getItem(SYNC_TOKEN_KEY) || '';
+      dom.syncFeedback.textContent = '';
+      dom.syncModal.hidden = false;
+    });
+    document.getElementById('sync-close').addEventListener('click', () => { dom.syncModal.hidden = true; });
+    dom.syncModal.addEventListener('click', (e) => { if (e.target === dom.syncModal) dom.syncModal.hidden = true; });
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(collectExport(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'bharatprep-progress-' + today() + '.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast('Exported progress JSON.');
+    });
+    document.getElementById('input-import').addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      try { mergeImport(JSON.parse(await f.text())); dom.syncFeedback.textContent = 'Progress imported.'; }
+      catch { dom.syncFeedback.textContent = 'Invalid JSON file.'; }
+      e.target.value = '';
+    });
+    document.getElementById('btn-push').addEventListener('click', async () => {
+      const url = safeUrl(dom.syncUrl.value); const token = dom.syncToken.value.trim();
+      if (!url || !url.startsWith('https://script.google.com/')) { dom.syncFeedback.textContent = 'Enter a valid Apps Script /exec URL.'; return; }
+      localStorage.setItem(SYNC_URL_KEY, url); localStorage.setItem(SYNC_TOKEN_KEY, token); updateSyncBadge();
+      dom.syncFeedback.textContent = 'Pushing…';
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'save', token, data: collectExport() }) });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok || j.ok === false) throw new Error(j.error || ('HTTP ' + res.status));
+        dom.syncFeedback.textContent = 'Progress pushed to Google Sheet.';
+      } catch (err) { dom.syncFeedback.textContent = 'Push failed: ' + (err.message || err); }
+    });
+    document.getElementById('btn-pull').addEventListener('click', async () => {
+      const url = safeUrl(dom.syncUrl.value); const token = dom.syncToken.value.trim();
+      if (!url || !url.startsWith('https://script.google.com/')) { dom.syncFeedback.textContent = 'Enter your Apps Script URL first.'; return; }
+      dom.syncFeedback.textContent = 'Pulling…';
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'load', token }) });
+        const j = await res.json();
+        if (j && j.ok === false) throw new Error(j.error || 'Sync failed');
+        mergeImport(j.data || j.progress || j);
+        dom.syncFeedback.textContent = 'Progress pulled and merged.';
+      } catch (err) { dom.syncFeedback.textContent = 'Pull failed: ' + (err.message || err); }
+    });
+    document.getElementById('btn-disconnect').addEventListener('click', () => {
+      localStorage.removeItem(SYNC_URL_KEY); localStorage.removeItem(SYNC_TOKEN_KEY);
+      dom.syncUrl.value = ''; dom.syncToken.value = ''; updateSyncBadge();
+      dom.syncFeedback.textContent = 'Disconnected. Local progress stays saved.';
+    });
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      applyTheme((document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!dom.previewModal.hidden) closePreview();
+        if (!dom.syncModal.hidden) dom.syncModal.hidden = true;
+      }
+    });
+
+    applyTheme((() => { try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch { return 'light'; } })());
+    updateCounts();
+    updateSyncBadge();
+    initData();
+  })();
+  </script>
+</body>
+</html>

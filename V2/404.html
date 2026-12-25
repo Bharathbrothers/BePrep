@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redirecting — BharatPrep Open</title>
+  <script>
+    (function () {
+      var p = window.location.pathname || '/';
+      var lower = p.toLowerCase();
+      var routes = [
+        ['/toppers', 'toppers.html'],
+        ['/gs', 'gs.html'],
+        ['/essay', 'essay.html'],
+        ['/optionals', 'optionals.html'],
+        ['/sociology', 'sociology.html'],
+        ['/prelims', 'prelims/index.html']
+      ];
+      // Preserve GitHub Pages project repo prefix (e.g. /MainsPrep/)
+      var parts = p.split('/').filter(Boolean);
+      var last = parts.length ? '/' + parts[parts.length - 1].toLowerCase() : '';
+      var baseParts = parts.slice();
+      var target = 'index.html';
+      for (var i = 0; i < routes.length; i++) {
+        if (last === routes[i][0] || last === routes[i][0] + '.html') {
+          baseParts.pop();
+          target = routes[i][1];
+          break;
+        }
+      }
+      var prefix = baseParts.length ? '/' + baseParts.join('/') + '/' : '/';
+      // If unknown nested path under a project repo (e.g. /Repo/unknown), keep /Repo/
+      if (target === 'index.html' && parts.length >= 2) {
+        prefix = '/' + parts[0] + '/';
+      }
+      window.location.replace(prefix + target + window.location.search + window.location.hash);
+    })();
+  </script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:2rem;color:#333;">
+  Redirecting to <a href="./index.html">BharatPrep Open</a>…
+</body>
+</html>
